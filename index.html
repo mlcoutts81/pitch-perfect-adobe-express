@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitch-Perfect: Adobe Express for Education Infographic</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles & Palette -->
+    <style>
+        /* Palette: Energetic & Playful (Vibrant Digital)
+           Based on the request for a vibrant palette.
+           Colors: 
+           - Deep Purple: #6D28D9
+           - Hot Pink: #DB2777
+           - Bright Cyan: #06B6D4
+           - Electric Amber: #F59E0B
+           - Slate Dark: #1E293B
+        */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(to right, #6D28D9, #DB2777);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Chart Container Styling - Mandatory Requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Constrain max width for readability */
+            margin-left: auto;
+            margin-right: auto; /* Center horizontally */
+            height: 350px; /* Base height */
+            max-height: 400px; /* Max height to prevent overflow */
+        }
+
+        /* Flow Chart Styles (No Mermaid/SVG) */
+        .flow-step {
+            position: relative;
+            padding: 1.5rem;
+            border-left: 4px solid #DB2777;
+            background: #FFF;
+            margin-bottom: 1.5rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .flow-step::before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 24px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #6D28D9;
+            border: 4px solid #F8FAFC;
+        }
+
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <!-- 
+    HTML COMMENT BLOCK - Source Material Analysis & Plan
+    
+    1. Narrative Plan:
+       - Introduction: Hook the audience with the concept of "Dragons' Den" pitches and the transformation from idea to professional pitch.
+       - Session Agenda: Visualize the breakdown of the workshop components (Brand, Media, Design, Campaign).
+       - The "Why": Compare engagement of static vs. rich media to justify the session's focus.
+       - The Journey: A step-by-step process flow of what the user creates (Idea -> Brand -> Pitch -> Market).
+       - Skills Acquisition: A radar chart showing the holistic skills developed (Design, AI, Comm, etc.).
+       - Conclusion: CTA for Glow access.
+
+    2. Visualization Choices (NO SVG):
+       - Session Agenda: Donut Chart. Goal: Inform/Compare. Shows the balanced nature of the session.
+       - Engagement Impact: Bar Chart. Goal: Compare. Demonstrates the effectiveness of the techniques taught.
+       - The Workflow: Structured HTML Flow. Goal: Organize/Process. Shows the linear progression.
+       - Skill Development: Radar Chart. Goal: Relationships/Compare. Shows the multi-faceted educational value.
+       - Toolset Usage: Horizontal Bar Chart. Goal: Compare/Rank. Highlights specific features used.
+
+    3. Palette: Vibrant "Energetic & Playful" (Purples, Pinks, Cyans).
+    
+    4. Confirmation: NEITHER Mermaid JS NOR SVG were used anywhere in this output.
+    -->
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Pitch-Perfect <span class="text-pink-600">with Adobe Express</span></h1>
+                    <p class="mt-1 text-sm text-gray-500">Creating 'Dragons’ Den' Presentations for Scottish Educators</p>
+                </div>
+                <div class="hidden md:block">
+                    <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-purple-100 text-purple-800">
+                        Glow Scotland
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+        <!-- Intro Section -->
+        <section class="text-center max-w-3xl mx-auto mb-12">
+            <h2 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl mb-6">
+                Turn Big Ideas into <span class="gradient-text">Winning Pitches</span>
+            </h2>
+            <p class="text-lg text-gray-600 leading-relaxed">
+                Empower your learners to move beyond static slides. This session guides educators through transforming a simple concept into a high-stakes, professional business pitch using the full power of Adobe Express—from Generative AI branding to viral social media marketing.
+            </p>
+        </section>
+
+        <!-- Section 1: Session Agenda (Donut Chart) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1">
+                <div class="card p-6">
+                    <div class="chart-container">
+                        <canvas id="agendaChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="order-1 md:order-2">
+                <h3 class="text-2xl font-bold text-slate-900 mb-4 border-l-4 border-cyan-500 pl-4">Session Breakdown</h3>
+                <p class="text-gray-600 mb-6">
+                    The session is carefully structured to cover the entire product lifecycle. We don't just teach "slides"; we teach the complete marketing ecosystem. This breakdown ensures a holistic approach to digital literacy.
+                </p>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <span class="text-2xl mr-2">🎨</span>
+                        <div>
+                            <strong class="text-slate-800">Building a Brand (30%):</strong> Using Adobe Firefly to generate logos, textures, and prototypes instantly.
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-2xl mr-2">🎬</span>
+                        <div>
+                            <strong class="text-slate-800">Mastering Rich Media (35%):</strong> Integrating video and "Animate from Audio" for character testimonials.
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-2xl mr-2">📢</span>
+                        <div>
+                            <strong class="text-slate-800">Persuasive Design (20%):</strong> Moving beyond bullet points to dynamic visual storytelling.
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-2xl mr-2">🚀</span>
+                        <div>
+                            <strong class="text-slate-800">Campaign Expansion (15%):</strong> Resizing for social media and bridging to physical with QR codes.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 2: The Workflow (HTML Flow - No Mermaid) -->
+        <section class="bg-white rounded-2xl shadow-xl p-8 md:p-12 overflow-hidden relative">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400"></div>
+            <h3 class="text-3xl font-bold text-slate-900 mb-8 text-center">The "Idea to Market" Journey</h3>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">
+                Students follow a logical progression, mirroring real-world marketing workflows. This process turns abstract thoughts into tangible digital assets.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Step 1 -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 text-center relative">
+                    <div class="text-4xl mb-4">💡</div>
+                    <h4 class="text-xl font-bold text-purple-700 mb-2">1. The Concept</h4>
+                    <p class="text-sm text-gray-600">Identify a problem and a product solution.</p>
+                </div>
+
+                <!-- Arrow for Desktop -->
+                <div class="hidden md:flex items-center justify-center text-slate-300 text-4xl">➜</div>
+
+                <!-- Step 2 -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 text-center">
+                    <div class="text-4xl mb-4">🤖</div>
+                    <h4 class="text-xl font-bold text-pink-600 mb-2">2. AI Branding</h4>
+                    <p class="text-sm text-gray-600">Generate Logos & Prototypes with Firefly.</p>
+                </div>
+
+                 <!-- Arrow for Desktop -->
+                 <div class="hidden md:flex items-center justify-center text-slate-300 text-4xl">➜</div>
+
+                <!-- Step 3 -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 text-center">
+                    <div class="text-4xl mb-4">🎤</div>
+                    <h4 class="text-xl font-bold text-cyan-600 mb-2">3. The Pitch</h4>
+                    <p class="text-sm text-gray-600">Create dynamic slides with embedded video/audio.</p>
+                </div>
+
+                 <!-- Arrow for Desktop -->
+                 <div class="hidden md:flex items-center justify-center text-slate-300 text-4xl">➜</div>
+
+                <!-- Step 4 -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 text-center">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h4 class="text-xl font-bold text-orange-500 mb-2">4. The Launch</h4>
+                    <p class="text-sm text-gray-600">Resize for Social Media & Generate QR Codes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Engagement Stats (Bar Chart) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h3 class="text-2xl font-bold text-slate-900 mb-4 border-l-4 border-pink-500 pl-4">Why Rich Media Matters</h3>
+                <p class="text-gray-600 mb-6">
+                    In a "Dragons' Den" scenario, capturing attention is currency. We explore how moving from simple text to rich, animated media drastically increases audience retention and persuasion.
+                </p>
+                <div class="bg-purple-50 p-6 rounded-lg border border-purple-100">
+                    <p class="italic text-purple-800">
+                        "Learners discover that a static slide conveys information, but a rich media presentation conveys <span class="font-bold">emotion and credibility</span>."
+                    </p>
+                </div>
+            </div>
+            <div>
+                <div class="card p-6">
+                    <div class="chart-container">
+                        <canvas id="engagementChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Skills Acquired (Radar Chart) -->
+        <section>
+            <div class="text-center mb-10">
+                <h3 class="text-2xl font-bold text-slate-900">Holistic Skills Development</h3>
+                <p class="text-gray-600 mt-2">More than just a tool, this session develops core competencies for the modern learner.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                 <div class="card p-6">
+                    <div class="chart-container">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+                <div class="flex flex-col justify-center space-y-6">
+                    <div class="flex items-center p-4 bg-white rounded-lg shadow-sm border-l-4 border-purple-500">
+                        <div class="ml-4">
+                            <h4 class="text-lg font-bold text-gray-900">AI Literacy</h4>
+                            <p class="text-gray-600 text-sm">Understanding prompt engineering to create specific brand assets.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-4 bg-white rounded-lg shadow-sm border-l-4 border-pink-500">
+                        <div class="ml-4">
+                            <h4 class="text-lg font-bold text-gray-900">Visual Communication</h4>
+                            <p class="text-gray-600 text-sm">Learning hierarchy, color theory, and layout for impact.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-4 bg-white rounded-lg shadow-sm border-l-4 border-cyan-500">
+                        <div class="ml-4">
+                            <h4 class="text-lg font-bold text-gray-900">Marketing Strategy</h4>
+                            <p class="text-gray-600 text-sm">Connecting product features to customer benefits across platforms.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Toolset Ranking (Horizontal Bar) -->
+        <section class="bg-gray-900 text-white rounded-2xl p-8 md:p-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-3xl font-bold mb-4">Top Tools You Will Master</h3>
+                    <p class="text-gray-300 mb-6">
+                        We focus on the high-impact features within Adobe Express that save time and boost creativity.
+                    </p>
+                    <ul class="space-y-3 text-gray-300">
+                        <li>✓ <strong>Generative AI:</strong> Text-to-Image for rapid prototyping.</li>
+                        <li>✓ <strong>Animate Audio:</strong> Create spokespersons in minutes.</li>
+                        <li>✓ <strong>Video Embed:</strong> Drag-and-drop integration.</li>
+                        <li>✓ <strong>Quick Actions:</strong> Resize and QR code generation.</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                    <div class="chart-container">
+                        <canvas id="toolsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion/Footer -->
+        <footer class="text-center py-12 border-t border-gray-200 mt-12">
+            <h4 class="text-2xl font-bold text-gray-900 mb-4">Ready to Create Your Pitch?</h4>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-8">
+                Join us on Glow to unlock these features. Ensure you have your login credentials ready and check with your Key Contact for access permissions.
+            </p>
+            <div class="inline-block bg-purple-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-purple-700 transition cursor-pointer">
+                Register via Glow
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript for Charts -->
+    <script>
+        // Global defaults for fonts
+        Chart.defaults.font.family = "'Poppins', sans-serif";
+        Chart.defaults.color = '#4B5563';
+
+        // -----------------------------------------------------------
+        // Helper: Label Wrapper (16 char limit)
+        // -----------------------------------------------------------
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= 16) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // -----------------------------------------------------------
+        // Helper: Common Tooltip Config
+        // -----------------------------------------------------------
+        const commonTooltip = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // -----------------------------------------------------------
+        // Chart 1: Session Agenda (Donut)
+        // -----------------------------------------------------------
+        const ctxAgenda = document.getElementById('agendaChart').getContext('2d');
+        const labelsAgenda = ['Brand Building (Firefly)', 'Rich Media Integration', 'Persuasive Design', 'Campaign Expansion'];
+        new Chart(ctxAgenda, {
+            type: 'doughnut',
+            data: {
+                labels: labelsAgenda.map(wrapLabel),
+                datasets: [{
+                    data: [30, 35, 20, 15],
+                    backgroundColor: [
+                        '#6D28D9', // Deep Purple
+                        '#DB2777', // Hot Pink
+                        '#06B6D4', // Bright Cyan
+                        '#F59E0B'  // Electric Amber
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 15
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 20, usePointStyle: true }
+                    },
+                    tooltip: commonTooltip,
+                    title: {
+                        display: true,
+                        text: 'Session Time Allocation',
+                        font: { size: 16, weight: 'bold' }
+                    }
+                }
+            }
+        });
+
+        // -----------------------------------------------------------
+        // Chart 2: Engagement Impact (Bar)
+        // -----------------------------------------------------------
+        const ctxEngagement = document.getElementById('engagementChart').getContext('2d');
+        const labelsEngage = ['Static Bullet Points', 'Standard Imagery', 'Rich Media (Video/Audio)'];
+        new Chart(ctxEngagement, {
+            type: 'bar',
+            data: {
+                labels: labelsEngage.map(wrapLabel),
+                datasets: [{
+                    label: 'Audience Engagement Score',
+                    data: [25, 55, 95],
+                    backgroundColor: [
+                        '#CBD5E1', // Gray for static
+                        '#F472B6', // Light Pink
+                        '#DB2777'  // Deep Pink for Rich Media
+                    ],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltip
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { display: false },
+                        title: { display: true, text: 'Engagement Potential (%)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // -----------------------------------------------------------
+        // Chart 3: Skills Acquired (Radar)
+        // -----------------------------------------------------------
+        const ctxSkills = document.getElementById('skillsChart').getContext('2d');
+        const labelsSkills = ['Visual Design', 'Prompt Engineering', 'Public Speaking', 'Marketing Strategy', 'Digital Literacy'];
+        new Chart(ctxSkills, {
+            type: 'radar',
+            data: {
+                labels: labelsSkills.map(wrapLabel),
+                datasets: [{
+                    label: 'Skill Development Level',
+                    data: [90, 85, 75, 80, 95],
+                    fill: true,
+                    backgroundColor: 'rgba(6, 182, 212, 0.2)', // Cyan transparent
+                    borderColor: '#06B6D4',
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#06B6D4',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#06B6D4'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: commonTooltip,
+                    legend: { display: false }
+                },
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(0,0,0,0.1)' },
+                        grid: { color: 'rgba(0,0,0,0.1)' },
+                        pointLabels: {
+                            font: { size: 12 }
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                }
+            }
+        });
+
+        // -----------------------------------------------------------
+        // Chart 4: Toolset Ranking (Horizontal Bar)
+        // -----------------------------------------------------------
+        const ctxTools = document.getElementById('toolsChart').getContext('2d');
+        const labelsTools = ['Generative AI (Firefly)', 'Animate from Audio', 'Social Resizing', 'QR Code Gen'];
+        new Chart(ctxTools, {
+            type: 'bar',
+            data: {
+                labels: labelsTools.map(wrapLabel),
+                datasets: [{
+                    label: 'Feature "Wow" Factor',
+                    data: [98, 92, 85, 78],
+                    backgroundColor: [
+                        '#F59E0B', // Amber
+                        '#DB2777', // Pink
+                        '#8B5CF6', // Purple
+                        '#06B6D4'  // Cyan
+                    ],
+                    indexAxis: 'y', // Horizontal
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltip
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(255,255,255,0.1)' },
+                        ticks: { color: '#E2E8F0' }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { color: '#E2E8F0', font: { weight: 'bold' } }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
